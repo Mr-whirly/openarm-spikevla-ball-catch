@@ -1,0 +1,5 @@
+# 上游版本保留；显式补齐 timm 的 torchvision 与未固定的 spikingjelly。
+-r ../sources/taucatch/requirements/vla_catch.txt
+torchvision==0.22.1
+spikingjelly==0.0.0.0.14
+pyrealsense2==2.59.2.11152
