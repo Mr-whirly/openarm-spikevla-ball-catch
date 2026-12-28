@@ -18,4 +18,5 @@ jobs:
       - name: Fetch pinned TauCatch source
         run: python scripts/fetch_sources.py
       - name: Run unit tests
-        run: PYTHONPATH=src:sources/taucatch python -m unittest discover -s tests -v
+        # Tests import the browser/remote adapters as top-level modules from scripts.
+        run: PYTHONPATH=src:sources/taucatch:scripts python -m unittest discover -s tests -v
