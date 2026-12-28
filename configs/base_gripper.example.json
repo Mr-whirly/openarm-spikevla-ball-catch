@@ -1,0 +1,13 @@
+{
+  "calibration_id": null,
+  "ball_diameter_mm": 40,
+  "contact_position_rad": [null, null],
+  "contact_torque_min_nm": null,
+  "hold_torque_nm": null,
+  "close_effort_budget_nm": null,
+  "move_rate_rad_s": null,
+  "contact_dwell_s": null,
+  "closing_timeout_s": null,
+  "release_timeout_s": null,
+  "close_late_tolerance_s": null
+}

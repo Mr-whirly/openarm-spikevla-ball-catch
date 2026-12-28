@@ -1,0 +1,32 @@
+{
+  "source": "template",
+  "calibration_id": null,
+  "frame_id": "base_footprint",
+  "max_skew_s": 0.003,
+  "max_frame_age_s": 0.035,
+  "hsv": [[2,150,105], [28,255,255]],
+  "denoise_orange": true,
+  "event_fusion": {
+    "enabled": true,
+    "window_us": 40000,
+    "min_events": 20,
+    "max_sync_error_s": 0.020,
+    "required": false,
+    "spatial_calibration": null
+  },
+  "cameras": {
+    "fixed1": {"device": null, "size": null, "K": null, "dist": null, "R": null, "t": null},
+    "fixed2": {"device": null, "size": null, "K": null, "dist": null, "R": null, "t": null}
+  },
+  "exposure_sync": {
+    "boot_id": null,
+    "valid_until_monotonic_s": null,
+    "fixed1": {"stream_id": null, "driver_anchor_s": null, "exposure_monotonic_anchor_s": null, "rate": null, "max_error_s": null},
+    "fixed2": {"stream_id": null, "driver_anchor_s": null, "exposure_monotonic_anchor_s": null, "rate": null, "max_error_s": null}
+  },
+  "planning": {
+    "plane_x_m": null, "lift_m": null, "tcp_in_ee_m": null,
+    "ready_q_rad": null, "joint_speed_rad_s": null, "joint_accel_rad_s2": null,
+    "close_lead_s": null, "command_latency_s": null
+  }
+}

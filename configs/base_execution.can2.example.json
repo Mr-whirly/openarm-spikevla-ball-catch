@@ -1,0 +1,12 @@
+{
+  "source": "physical",
+  "calibration_id": "",
+  "right_can": "can2",
+  "joint_corridor_rad": null,
+  "intercept_box_m": null,
+  "tracking_tolerance_rad": null,
+  "goal_tolerance_rad": null,
+  "max_ball_loss_s": 0.08,
+  "max_intercept_error_m": 0.04,
+  "max_intercept_time_error_s": 0.025
+}
