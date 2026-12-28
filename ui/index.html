@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <title>OpenArm 2.0 · 机器人工作台</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#overview" aria-label="OpenArm 工作台首页">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
+        <b>OpenArm <small>2.0</small></b><span class="brand-divider"></span><span class="brand-name">工作台</span>
+      </a>
+      <nav class="section-nav" aria-label="工作台导航">
+        <a href="#overview" aria-current="location">运行总览</a>
+        <a href="#experiment">SpikeVLA 实验</a>
+        <a href="#telemetry">关节遥测</a>
+        <a href="#control">手动控制</a>
+      </nav>
+      <div class="top-status">
+        <a class="mode-badge" href="#control" title="查看控制会话"><i class="mode-dot" aria-hidden="true"></i><span id="control-badge">实机监测</span></a>
+        <time id="clock">--:--:--</time>
+      </div>
+    </div>
+  </header>
+  <main class="page">
+    <section id="experiment" aria-labelledby="experiment-title" hidden>
+      <div class="page-heading experiment-heading">
+        <h1 id="experiment-title">SpikeVLA 实验</h1>
+        <span id="experiment-connections" class="state-chip offline">等待设备信息</span>
+      </div>
+      <div class="experiment-layout">
+        <div id="experiment-cameras" class="experiment-cameras" aria-label="接球实验观测画面"></div>
+        <aside class="experiment-sidebar" aria-label="实验状态">
+          <section class="panel">
+            <div class="panel-head"><h2>相机同步</h2><span id="sync-label" class="state-chip warning">待标定</span></div>
+            <div class="experiment-body">
+              <dl class="experiment-metrics"><div><dt>固定 RGB</dt><dd id="fixed-pair-count">— / 2 在线</dd></div><div><dt>双目外参</dt><dd id="live-optical">待现场标定</dd></div><div><dt>双目时间基准</dt><dd id="live-clock">未测量</dd></div></dl>
+              <dl class="experiment-metrics" style="margin-top:7px">
+                <div><dt>RGB 2 时间修正</dt><dd id="relative-correction">—</dd></div>
+                <div><dt>最近帧相位差 · 估计</dt><dd id="relative-phase">—</dd></div>
+              </dl>
+              <p class="experiment-note" id="relative-note">等待两路固定 RGB 的时间戳。</p>
+              <button type="button" id="record-stereo" disabled>采集双目标定原图 · 3 秒</button>
+              <small id="record-status" class="experiment-note" role="status"></small>
+            </div>
+          </section>
+          <section class="panel" aria-labelledby="live-base-heading">
+            <div class="panel-head"><h2 id="live-base-heading">真机 Base · 右臂</h2><span id="live-base-phase" class="state-chip offline">待检查</span></div>
+            <div class="experiment-body">
+              <p id="live-base-note" role="status"></p>
+              <p id="live-preparation-note" class="experiment-note"></p>
+              <ul id="live-base-missing" class="live-base-missing"></ul>
+              <dl id="live-base-feedback" class="experiment-metrics" hidden></dl>
+              <div class="control-actions">
+                <button id="live-observe">开始双目试算</button><button id="live-arm" class="primary" disabled>开始接球 · 使用已保存姿态</button>
+                <button id="live-release" hidden>放球并结束</button><button id="live-stop" hidden>停止会话</button>
+              </div>
+              <p id="live-base-error" role="alert"></p>
+            </div>
+          </section>
+          <section class="panel" aria-labelledby="base-heading">
+            <div class="panel-head"><h2 id="base-heading">Base 运控回放</h2><span id="base-status" class="state-chip offline">待查询</span></div>
+            <div class="experiment-body">
+              <label id="base-source-label" class="experiment-source" hidden>回放数据源
+                <select id="base-source"><option value="">合成单发</option></select>
+              </label>
+              <p id="base-summary" role="status">查询离线回放服务…</p>
+              <dl id="base-result" class="experiment-metrics" hidden></dl>
+              <button type="button" id="base-replay" class="primary" disabled>运行离线回放</button>
+              <small id="base-source-note" class="experiment-note">使用合成观测验证右臂拦截与闭爪时序。</small>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </section>
+    <template id="experiment-camera">
+      <article class="panel experiment-camera">
+        <div class="panel-head"><h2 data-field="title"></h2><span class="state-chip offline" data-field="state">等待设备</span></div>
+        <div class="camera-view"><img hidden><span class="camera-placeholder"><i class="camera-glyph" aria-hidden="true"></i><span data-field="placeholder">等待画面</span></span><em hidden>LIVE</em></div>
+        <div class="camera-readout">
+          <div class="camera-identity"><strong data-field="model"></strong><span data-field="device"></span></div>
+          <dl class="camera-stats"><div><dt>分辨率</dt><dd data-field="size">—</dd></div><div><dt data-field="rate-label">采集帧率</dt><dd data-field="rate">—</dd></div><div><dt data-field="aux-label">USB 链路</dt><dd data-field="aux">—</dd></div></dl>
+          <details><summary>采集详情</summary><dl data-field="details" class="experiment-metrics"></dl></details>
+        </div>
+      </article>
+    </template>
+    <section id="overview" aria-labelledby="overview-title">
+      <div class="page-heading"><h1 id="overview-title">运行总览</h1><p id="summary-note">等待遥测服务</p></div>
+      <div class="summary-row" aria-label="设备摘要">
+        <div class="summary-item"><div class="metric-head"><span>CAN 总线</span><i aria-hidden="true" class="pictogram bus-icon"></i></div><strong id="can-summary">—</strong><small id="can-detail">等待总线反馈</small></div>
+        <div class="summary-item"><div class="metric-head"><span>电机反馈</span><i aria-hidden="true" class="pictogram chip-icon"></i></div><strong id="motor-summary">—</strong><small id="motor-detail">等待状态帧</small></div>
+        <div class="summary-item"><div class="metric-head"><span>掌内相机</span><i aria-hidden="true" class="pictogram video-icon"></i></div><strong id="camera-summary">—</strong><small id="camera-detail">等待视频信号</small></div>
+        <div class="summary-item"><div class="metric-head"><span>电机故障</span><i aria-hidden="true" class="pictogram pulse-icon"></i></div><strong id="fault-summary">—</strong><small id="fault-detail">等待状态帧</small></div>
+      </div>
+      <div class="workspace">
+        <article class="model-panel panel" aria-labelledby="model-heading">
+          <div class="panel-head"><h2 id="model-heading">整机姿态</h2><span id="model-source" class="model-source"></span></div>
+          <div class="mesh-view">
+            <img id="model-image" hidden alt="OpenArm 整机三维姿态">
+            <span id="model-placeholder" role="status">模型加载中</span>
+            <span id="model-pose-source" class="pose-note"></span>
+          </div>
+          <div class="model-readings">
+            <div class="readings-head"><h3>关节反馈 <small>rad</small></h3>
+              <div class="legend"><span><i class="dot online"></i>已使能</span><span><i class="dot disabled"></i>未使能</span><span><i class="dot fault"></i>故障</span><span><i class="dot offline"></i>无反馈</span></div>
+            </div>
+            <div id="model-joints" class="model-joints" aria-label="双臂关节状态"></div>
+            <p id="model-detail" class="model-detail" hidden></p>
+          </div>
+        </article>
+        <article class="camera-panel panel" aria-labelledby="camera-heading">
+          <div class="panel-head"><h2 id="camera-heading">掌内视觉</h2><span id="vision-state" class="state-chip offline">等待视频</span></div>
+          <div class="camera-stack">
+            <section class="camera-tile">
+              <div class="camera-head"><div><b>左掌相机</b><small id="cam-left-device">等待设备</small></div><strong id="cam-left-fps">— FPS</strong></div>
+              <div class="camera-view"><img id="cam-left-image" hidden alt="左掌内相机实时画面"><span id="cam-left-placeholder" class="camera-placeholder"><i class="camera-glyph" aria-hidden="true"></i>等待视频信号</span><em hidden>LIVE</em></div>
+              <div class="camera-meta"><span id="cam-left-res">—</span><span id="cam-left-drop">丢帧 —</span><span id="cam-left-usb">USB —</span></div>
+            </section>
+            <section class="camera-tile">
+              <div class="camera-head"><div><b>右掌相机</b><small id="cam-right-device">等待设备</small></div><strong id="cam-right-fps">— FPS</strong></div>
+              <div class="camera-view"><img id="cam-right-image" hidden alt="右掌内相机实时画面"><span id="cam-right-placeholder" class="camera-placeholder"><i class="camera-glyph" aria-hidden="true"></i>等待视频信号</span><em hidden>LIVE</em></div>
+              <div class="camera-meta"><span id="cam-right-res">—</span><span id="cam-right-drop">丢帧 —</span><span id="cam-right-usb">USB —</span></div>
+            </section>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="telemetry" class="telemetry-panel panel" aria-labelledby="telemetry-heading">
+      <div class="panel-head"><h2 id="telemetry-heading">关节遥测</h2><span id="telemetry-updated" class="muted">等待采样</span></div>
+      <div class="arm-columns telemetry-columns">
+        <div><div class="arm-heading"><b>左臂</b><span id="left-state">—</span><small id="left-meta">—</small></div><div id="left-rows" class="joint-list"></div></div>
+        <div><div class="arm-heading"><b>右臂</b><span id="right-state">—</span><small id="right-meta">—</small></div><div id="right-rows" class="joint-list"></div></div>
+      </div>
+    </section>
+    <section id="control" class="telemetry-panel controls panel" aria-labelledby="control-heading">
+      <div class="panel-head"><h2 id="control-heading">手动控制</h2>
+        <div class="control-actions"><button id="hardware" class="primary">接管真机</button><button id="goto-preparation" hidden>移动到已保存预备姿态</button><button id="record-preparation" hidden>将当前状态设为预备姿态</button>
+          <button id="resume" hidden>重新接管</button><button id="cancel" class="primary" hidden>取消控制 · 回下垂位</button>
+          <button id="pause" hidden>暂停轨迹</button><button id="end" hidden>结束会话</button></div></div>
+      <div class="control-info"><strong id="phase">监测中</strong><span id="control-note" role="status"></span></div>
+      <p id="control-error" role="alert"></p>
+      <div class="arm-columns sliders" id="sliders"></div>
+    </section>
+    <dialog id="takeover"><form method="dialog"><h2>接管右臂 CAN2</h2><p>确认右臂接 Jetson can2，前臂和腕部已支撑，夹口及活动空间畅通，急停可及。</p><p>继续后只使能右臂七个关节并保持当前反馈位置。拖动右臂滑条才会发送目标，记录按钮会把当前右臂位置写入接球准备姿态配置。</p><div class="control-actions"><button value="back" autofocus>返回</button><button value="start" class="primary">接管右臂</button></div></form></dialog>
+    <footer><b>OpenArm 2.0</b><span>右臂接球实验工作台</span></footer>
+  </main>
+  <script src="/live_base.js"></script>
+  <script src="/experiment.js"></script>
+  <script src="/app.js"></script>
+  <script src="/control.js?v=20261225-clean"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+{
+  "source": "relative_optical",
+  "streams": {
+    "fixed1": {
+      "boot_id": "9aef3e56-a635-442f-9795-31c4ebeccdd3",
+      "stream_id": "733a6e56-f6a6-49f0-9736-d92ea7b50dc4",
+      "camera_serial": "262622274383",
+      "device": "/dev/v4l/by-id/usb-Intel_R__RealSense_TM__Depth_Camera_405_Intel_R__RealSense_TM__Depth_Camera_405_262723072040-video-index4",
+      "width": 848,
+      "height": 480,
+      "exposure_us": 2000,
+      "gain": 128
+    },
+    "fixed2": {
+      "boot_id": "9aef3e56-a635-442f-9795-31c4ebeccdd3",
+      "stream_id": "4b306962-a12a-4aed-839f-65b6e93832a6",
+      "camera_serial": "262622274451",
+      "device": "/dev/v4l/by-id/usb-Intel_R__RealSense_TM__Depth_Camera_405_Intel_R__RealSense_TM__Depth_Camera_405_262723073389-video-index4",
+      "width": 848,
+      "height": 480,
+      "exposure_us": 2000,
+      "gain": 128
+    }
+  },
+  "correction_s": -0.0003299504332616495,
+  "summary": {
+    "holdout_samples": 902,
+    "nearest_p95_mrad": 0.6891420645307219,
+    "aligned_p95_mrad": 0.5724537178579109,
+    "max_holdout_offset_difference_ms": 0.09683879546153351
+  },
+  "rebound_from": "data/processed/stereo_20261222/rgb_time.json",
+  "rebound_at": "2026-12-24T10:57:20.200232+00:00",
+  "rebound_note": "同一 D405 硬件、848x480、曝光 2000 us、增益 128。最新手机扫掠独立检查未通过，保留历史通过的相对校正。绝对曝光时钟仍未验证。",
+  "absolute_exposure_verified": false,
+  "motion_ready": false
+}
