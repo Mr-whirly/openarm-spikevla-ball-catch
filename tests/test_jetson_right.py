@@ -12,6 +12,17 @@ import jetson_right as right
 
 
 class JetsonRight(unittest.TestCase):
+    @staticmethod
+    def audit_profile():
+        # Keep this protocol test independent of ignored field reports. The
+        # values are the published CAN2 range used by the example configuration.
+        return {'limits': [
+            [-1.3, 2.0], [-0.174533, 2.0], [-1.570796, 1.570796],
+            [0.0, 2.443461], [-1.570796, 1.570796], [-0.785398, 0.785398],
+            [-0.9075712110370514, 0.9075712110370514],
+            [-1.0698751987487598, 1.4052128012512404],
+        ]}
+
     def test_state(self):
         d = bytes.fromhex('08 80 6b 7f f7 ff 1a 18')
         self.assertAlmostEqual(right.state(8, d)[1], .04100862)
@@ -62,7 +73,7 @@ class JetsonRight(unittest.TestCase):
 
     def test_jog_scope_and_margin(self):
         cal = json.loads((ROOT/'configs/jetson_v5.json').read_text())
-        profile = json.loads((ROOT/'reports/jetson_can2_audit_20261222.json').read_text())
+        profile = self.audit_profile()
         q = [0., 0., 0., .15, 1.5589, .09, -.05, -.16]
         self.assertAlmostEqual(right.plan(8, q, profile, cal)-q[-1], .024)
         for i in (1,2,3,4,5,6):
@@ -81,7 +92,7 @@ class JetsonRight(unittest.TestCase):
 
     def test_stop_after_lost_enable_ack(self):
         cal = json.loads((ROOT/'configs/jetson_v5.json').read_text())
-        profile = json.loads((ROOT/'reports/jetson_can2_audit_20261222.json').read_text())
+        profile = self.audit_profile()
         sock = Mock()
         sock.getsockname.return_value = ('can2',)
         q = [0., 0., 0., .15, 1.55, .09, -.05, -.16]
