@@ -1,0 +1,28 @@
+{
+  "taucatch": {
+    "url": "https://github.com/wxqnl/taucatch.git",
+    "commit": "5aca67177cd46100f8cc4d53d9afa1d7126676a2"
+  },
+  "openarm_ros2": {
+    "url": "https://github.com/enactic/openarm_ros2.git",
+    "commit": "8f23aeabb372c256f7807b9a74d48e035fc68386"
+  },
+  "openarm_description": {
+    "url": "https://github.com/enactic/openarm_description.git",
+    "commit": "8dbfcc93419f26c41731c3c98c2a46a82e718e65",
+    "sparse_paths": [
+      "assets/arm/openarm_v1.0/config",
+      "assets/arm/openarm_v2.0/config",
+      "assets/end_effector/pinch_gripper/config",
+      "assets/end_effector/parallel_link/config",
+      "presets",
+      "urdf",
+      "launch"
+    ],
+    "scope": "sparse review snapshot; complete before ROS build"
+  },
+  "openarm_can": {
+    "url": "https://github.com/enactic/openarm_can.git",
+    "commit": "26b266ae90c36ead9f84dcba2d747c4762a94c18"
+  }
+}

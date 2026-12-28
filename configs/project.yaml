@@ -1,0 +1,31 @@
+project: openarm_ball_catch
+hardware:
+  robot: OpenArm v2 bimanual, R680, Lift 600
+  active_catching_arm: right
+  joints_per_arm: 7
+  end_effector: right_fingers_v5_4310
+  urdf_archive: r680_openarm_v2_lift600_1.1.zip
+  ball_diameter_m: 0.040
+  camera_config: configs/experiment_cameras.json
+  experiment_views: [fixed1, fixed2, right, evk4]
+  previous_communicator: PCAN-USB Pro FD
+  can_nominal_bitrate: 1000000
+  can_data_bitrate: 5000000
+  local_usb_connections: {left: can0, right: can1}
+  last_known_connections: {left: can1, right: can2}
+  jetson_monitor:
+    transport: ssh_read_only
+    host: lucid-atlas
+    wired_ipv4: 192.168.123.51
+    right_wrist_serial: "00DA8573792"
+    report: reports/jetson_monitor_20261222.json
+  last_motor_status_report: reports/motor_status_20261117_155933.json
+  gripper_working_positions: configs/gripper_working_positions.json
+base:
+  default_mode: offline
+  physical_entry: /api/experiment/live
+  physical_mode: operator_armed_single_throw
+  site_configs: [base_live_vision.json, base_execution.json, base_gripper.json]
+policy:
+  released_weights_platform: B601
+  openarm_four_view_weights: null
