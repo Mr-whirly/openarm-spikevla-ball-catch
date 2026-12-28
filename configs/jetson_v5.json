@@ -1,0 +1,68 @@
+{
+  "calibration_id": "lucid-atlas_can2_V5_20261222",
+  "host": "lucid-atlas",
+  "interface": "can2",
+  "motor_id": 8,
+  "model": "V5 / DM4310",
+  "mode": "MIT",
+  "unit": "motor_rad",
+  "positive_direction": "close",
+  "method": "manually positioned, disabled, vendor monitor",
+  "ball_diameter_mm": 40,
+  "points": {
+    "closed": {
+      "time": "2026-12-22T19:58:37.710366+08:00",
+      "encoder_count": 32875,
+      "span_counts": 0,
+      "frames": 20,
+      "q_rad": 0.04100862
+    },
+    "open_work": {
+      "time": "2026-12-22T19:59:35.572421+08:00",
+      "encoder_count": 32125,
+      "span_counts": 0,
+      "frames": 20,
+      "q_rad": -0.24509804
+    },
+    "ball_contact": {
+      "time": "2026-12-22T20:01:36.015463+08:00",
+      "encoder_count": 32679,
+      "span_counts": 0,
+      "frames": 20,
+      "q_rad": -0.03376059
+    }
+  },
+  "contact_confirmation": {
+    "time": "2026-12-22T20:01:46.661200+08:00",
+    "q_rad": -0.03376059,
+    "frames_min": 20,
+    "image": "reports/gripper/v5_can2_contact_20261222.jpg"
+  },
+  "open_gap_mm": null,
+  "closing_time_ms": null,
+  "hold_torque_nm": null,
+  "dynamic_validated": false,
+  "manual_hold_observation": {
+    "time": "2026-12-22T20:03:05.453512+08:00",
+    "q_rad": -0.01201648,
+    "frames_min": 20,
+    "image": "reports/gripper/v5_can2_manual_hold_20261222.jpg",
+    "use_as_target": false
+  },
+  "empty_open_tests": [
+    {
+      "report": "reports/gripper/v5_can2_jog1_20261222.json",
+      "target_delta_rad": -0.024,
+      "actual_delta_rad": -0.00572213,
+      "reached": false,
+      "disabled": true
+    },
+    {
+      "report": "reports/gripper/v5_can2_jog2_20261222.json",
+      "target_delta_rad": -0.024,
+      "actual_delta_rad": -0.0015259,
+      "reached": false,
+      "disabled": true
+    }
+  ]
+}
