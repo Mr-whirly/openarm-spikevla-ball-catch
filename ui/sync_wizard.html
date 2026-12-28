@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenArm · 双目对时向导</title>
+  <link rel="stylesheet" href="/sync_wizard.css">
+</head>
+<body>
+  <main class="shell">
+    <header><div><p class="eyebrow">OPENARM 2.0 · CALIBRATION</p><h1>双目对时向导</h1><p class="sub">独立网页，仅采集固定 RGB，不接管机械臂。</p></div><span id="safety" class="badge">相机只读</span></header>
+    <section class="camera-grid">
+      <article class="camera"><div class="camera-head"><b>固定 RGB 1</b><span id="fixed1-state">检测中</span></div><img src="/stream?camera=fixed1" alt="固定 RGB 1 实时画面"><small id="fixed1-meta">—</small></article>
+      <article class="camera"><div class="camera-head"><b>固定 RGB 2</b><span id="fixed2-state">检测中</span></div><img src="/stream?camera=fixed2" alt="固定 RGB 2 实时画面"><small id="fixed2-meta">—</small></article>
+    </section>
+    <section class="panel guide">
+      <div class="panel-head"><h2>按步骤完成</h2><span id="round-chip" class="badge">第 1 / 4 段</span></div>
+      <ol>
+        <li id="step-1" class="active">打开手机持续闪光灯，放在两路画面共同区域的左侧</li>
+        <li id="step-2">点击开始后，按左 → 右 → 左快速往返</li>
+        <li id="step-3">每段持续 3 秒，完成 4 段后执行独立检查</li>
+      </ol>
+      <div id="stage" class="stage">准备开始第 1 段扫掠</div>
+      <div class="progress"><span id="bar"></span></div>
+      <button id="start">开始第 1 段 · 3 秒</button>
+      <button id="fit" class="secondary" disabled>运行 4 段对时拟合</button>
+      <p id="result" class="result"></p>
+    </section>
+    <footer>固定 D405 应保持 848 × 480、约 90 FPS。此页面不会发送 CAN 指令。</footer>
+  </main>
+  <script src="/sync_wizard.js"></script>
+</body>
+</html>
